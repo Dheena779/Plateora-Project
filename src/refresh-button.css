@@ -1,0 +1,23 @@
+.button.refresh-button,
+.adaptive-actions.adaptive-actions > .refresh-button[data-action-key] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+
+.refresh-button-label {
+  display: none;
+}
+
+.adaptive-action-menu .refresh-button {
+  display: flex;
+  inline-size: 100%;
+  padding: 8px 10px;
+}
+
+.adaptive-action-menu .refresh-button-label {
+  display: inline;
+}

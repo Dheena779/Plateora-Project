@@ -1,0 +1,2 @@
+export function openTableBillIds(db,tableId){return db.prepare("SELECT id FROM orders WHERE table_id=? AND status='open' ORDER BY created_at,rowid").all(tableId).map(row=>row.id);}
+export function tableWithBills(db,table){const orderIds=openTableBillIds(db,table.id);return {id:table.id,name:table.name,seats:table.seats,area:table.area,state:table.state,status:orderIds.length?'occupied':table.state,orderId:orderIds[0]||null,orderIds,orderCount:orderIds.length};}

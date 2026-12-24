@@ -1,0 +1,193 @@
+.login-page {
+  min-height: 100dvh;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.login-story {
+  min-height: 0;
+  padding-block: clamp(21px, 4.5dvh, 41px) clamp(15px, 2.8dvh, 25px);
+  padding-inline: clamp(24px, 4vw, 58px);
+}
+
+.login-story-body {
+  padding-block: clamp(8px, calc((100dvh - 550px) * .22), 55px) 10px;
+}
+
+.login-story h1 {
+  font-size: clamp(28px, min(4vw, 6dvh), 43px);
+  line-height: 1.2;
+}
+
+.login-story p,
+.login-story > footer {
+  margin-top: clamp(10px, calc((100dvh - 420px) * .08), 23px);
+}
+
+.login-illustration {
+  height: clamp(195px, 31dvh, 255px);
+  margin-top: clamp(14px, calc((100dvh - 480px) * .16), 48px);
+}
+
+.login-form-section {
+  min-width: 0;
+  padding-block: clamp(16px, 4.5dvh, 45px);
+  padding-inline: clamp(22px, 4vw, 45px);
+}
+
+.login-form-card form {
+  margin-top: clamp(15px, 3.5dvh, 30px);
+  gap: clamp(11px, 2.4dvh, 20px);
+}
+
+.login-page .login-form-card .login-footnote {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: clamp(10px, 2.2dvh, 22px);
+}
+
+.password-control {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+:root .field .password-control > input {
+  width: 100%;
+  padding-inline-end: 49px;
+}
+
+.password-control > input::-ms-reveal {
+  display: none;
+}
+
+.password-control > button {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-end: 2px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-secondary, var(--ink));
+}
+
+.password-control > button:hover {
+  color: var(--control-focus);
+  background: var(--theme-surface-muted, #f2f5ef);
+}
+
+.login-page .password-control > button:focus-visible,
+.account-setup-screen .password-control > button:focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: -3px;
+}
+
+@media (max-height: 600px) {
+  .login-kicker {
+    margin-bottom: 10px;
+  }
+
+  .login-story-body {
+    padding-block: 8px;
+  }
+
+  .illustration-ticket {
+    padding: 13px;
+  }
+
+  .account-setup-screen:has(input[autocomplete="current-password"]) {
+    padding-block: 14px;
+  }
+
+  .account-setup-card:has(input[autocomplete="current-password"]) {
+    padding-block: 18px;
+  }
+
+  .account-setup-card:has(input[autocomplete="current-password"]) .account-setup-brand {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-height: 550px) {
+  .login-form-section {
+    padding-block: 8px;
+  }
+
+  .login-form-card > .small-label {
+    margin-bottom: 8px;
+  }
+
+  .login-form-card > p {
+    margin-top: 8px;
+  }
+
+  .login-form-card form {
+    gap: 9px;
+    margin-top: 12px;
+  }
+
+  .login-page .login-form-card .login-footnote {
+    margin-top: 8px;
+  }
+}
+
+@media (max-height: 510px) {
+  .login-illustration {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .login-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .login-story-body {
+    padding-bottom: 0;
+  }
+
+  .login-story h1 {
+    font-size: clamp(23px, 6vw, 30px);
+  }
+
+  .login-form-card .field input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 580px) and (max-height: 780px) {
+  .login-story {
+    padding-block: 12px;
+  }
+
+  .login-story-body {
+    padding-top: 6px;
+  }
+
+  .login-form-section {
+    padding-block: 12px;
+  }
+
+  .login-form-card > .small-label {
+    margin-bottom: 8px;
+  }
+
+  .login-form-card form {
+    gap: 11px;
+    margin-top: 14px;
+  }
+
+  .login-page .login-form-card .login-footnote {
+    margin-top: 11px;
+  }
+
+  .login-story .login-kicker,
+  .login-story-body > p {
+    display: none;
+  }
+}

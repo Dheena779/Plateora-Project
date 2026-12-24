@@ -1,0 +1,60 @@
+/* These groups measure the space available inside their parent, including at browser zoom. */
+.adaptive-actions.adaptive-actions {
+  display:flex;
+  flex:0 1 auto;
+  flex-wrap:nowrap;
+  align-items:center;
+  inline-size:var(--adaptive-width, max-content);
+  max-inline-size:100%;
+  min-inline-size:0;
+  gap:8px;
+  overflow:visible;
+}
+.adaptive-actions.adaptive-actions.adaptive-nav { inline-size:100%; }
+.adaptive-actions.adaptive-actions > [data-action-key] {
+  flex:none;
+  inline-size:max-content;
+  max-inline-size:none;
+  white-space:nowrap;
+}
+.adaptive-actions .button.adaptive-action-trigger {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 42px;
+  inline-size:42px;
+  min-block-size:40px;
+  padding:0;
+}
+.adaptive-action-trigger:has(+ :popover-open) {
+  border-color:var(--theme-accent-line);
+  background:var(--theme-accent-soft);
+}
+.adaptive-action-menu {
+  position:fixed;
+  inset:auto;
+  margin:0;
+  padding:5px;
+  border:1px solid var(--theme-line,var(--line));
+  border-radius:10px;
+  background:var(--theme-surface,var(--surface,#fff));
+  color:var(--theme-text,var(--ink));
+  box-shadow:0 8px 24px #18203738;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.adaptive-action-menu > div + div { margin-block-start:3px; }
+.adaptive-action-menu > div > :is(button,a) {
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  justify-content:flex-start;
+  width:100%;
+  min-width:0;
+  height:auto;
+  min-height:40px;
+  padding:8px 10px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:start;
+}

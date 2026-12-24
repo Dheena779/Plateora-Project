@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="plateora_icon_background">#B84700</color>
+    <color name="plateora_surface">#FFFFFF</color><color name="plateora_ink">#173457</color>
+    <dimen name="plateora_gap">8dp</dimen><dimen name="plateora_touch">48dp</dimen><dimen name="plateora_page">24dp</dimen>
+    <string name="plateora_connection">Connection</string><string name="plateora_refresh">Refresh</string><string name="plateora_retry">Reconnect to Plateora</string>
+    <string name="plateora_unavailable_title">Workspace unavailable</string>
+    <string name="plateora_unavailable_body">Connect to the restaurant Wi-Fi or internet, and check that the Plateora server is running. This mobile pilot cannot save disconnected bills. After reconnecting, check Orders before repeating an action: the server may already have received it.</string>
+    <string name="plateora_external_unavailable">No application can open this link.</string>
+    <string name="plateora_file_unavailable">This file could not be opened. Use the restaurant desktop to export it.</string>
+    <string name="plateora_download_ready">Export ready</string><string name="plateora_print">Plateora bill</string>
+</resources>

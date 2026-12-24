@@ -1,0 +1,15 @@
+.customers-page { display: grid; gap: 1rem; min-width: 0; }
+.customers-page .wx-page-heading { flex-wrap: wrap; gap: .75rem; }
+.customers-page .search-control { width: min(100%, 22rem); }
+.customer-table { min-width: 0; overflow-x: auto; }
+.customer-table table { width: 100%; border-collapse: collapse; text-align: start; }
+.customer-table th, .customer-table td { padding: .75rem; border-bottom: 1px solid var(--border); }
+.customer-table th { text-align: start; }
+.customer-table p, .customer-profile > p { padding: .75rem; }
+.customer-profile { min-width: 0; }
+.customer-profile > header { display: flex; gap: 1rem; justify-content: space-between; flex-wrap: wrap; padding: 1rem; }
+.payment-rewards { display: grid; gap: .65rem; margin-block: .75rem; }
+.payment-rewards fieldset { display: grid; gap: .65rem; min-width: 0; padding: .75rem; border: 1px solid var(--border); border-radius: .65rem; }
+.reward-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem; }
+.reward-fields input { min-width: 0; width: 100%; }
+.reward-actions { display: flex; flex-wrap: wrap; gap: .5rem; }

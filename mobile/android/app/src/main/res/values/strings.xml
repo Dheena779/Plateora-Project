@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Plateora</string>
+    <string name="title_activity_main">Plateora</string>
+    <string name="package_name">com.malar.mobile</string>
+    <string name="custom_url_scheme">com.malar.mobile</string>
+    <string name="plateora_attendance_location_request">Share your precise location with this Plateora workspace for attendance?</string>
+</resources>

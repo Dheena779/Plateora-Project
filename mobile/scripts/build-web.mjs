@@ -1,0 +1,15 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {dirname,resolve} from 'node:path';
+import {build} from 'vite';
+import {normalizeWorkspaceUrl} from '../web/workspace-policy.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),channel=process.env.MALAR_MOBILE_CHANNEL||'pilot';
+if(!['pilot','production'].includes(channel))throw Error('MALAR_MOBILE_CHANNEL must be pilot or production.');
+const {version}=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
+const config={version,channel,allowLanHttp:channel==='pilot',workspaceUrl:''};
+if(process.env.MALAR_MOBILE_SERVER_URL)config.workspaceUrl=normalizeWorkspaceUrl(process.env.MALAR_MOBILE_SERVER_URL,config);
+if(channel==='production'&&!config.workspaceUrl)throw Error('Configure MALAR_MOBILE_SERVER_URL before building production mobile apps.');
+await mkdir(resolve(root,'web'),{recursive:true});await writeFile(resolve(root,'web/build-config.json'),JSON.stringify(config,null,2)+'\n');
+await build({configFile:resolve(root,'vite.config.mjs'),root:resolve(root,'web')});
+await writeFile(resolve(root,'www/mobile-config.json'),JSON.stringify(config,null,2)+'\n');
+console.log(JSON.stringify({mobileWebReady:true,channel,serverConfigured:Boolean(config.workspaceUrl),independentOfflineBilling:false}));

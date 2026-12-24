@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/plateora_surface">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="@dimen/plateora_gap">
+        <Button android:id="@+id/connection" android:layout_width="wrap_content" android:layout_height="@dimen/plateora_touch" android:minWidth="@dimen/plateora_touch" android:text="@string/plateora_connection" android:contentDescription="@string/plateora_connection"/>
+        <TextView android:id="@+id/address" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/plateora_gap" android:textColor="@color/plateora_ink" android:textSize="12sp" android:singleLine="true" android:ellipsize="middle"/>
+        <Button android:id="@+id/refresh" android:layout_width="wrap_content" android:layout_height="@dimen/plateora_touch" android:text="@string/plateora_refresh" android:contentDescription="@string/plateora_refresh"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:max="100" android:indeterminate="false"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <WebView android:id="@+id/web" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:id="@+id/unavailable" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="@dimen/plateora_page" android:background="@color/plateora_surface" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/plateora_unavailable_title" android:textSize="25sp" android:textStyle="bold" android:textColor="@color/plateora_ink"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/plateora_gap" android:text="@string/plateora_unavailable_body" android:textSize="15sp" android:lineSpacingExtra="4dp" android:textColor="@color/plateora_ink"/>
+            <Button android:id="@+id/retry" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/plateora_touch" android:layout_marginTop="@dimen/plateora_page" android:text="@string/plateora_retry"/>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,47 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      DB_PATH: /var/lib/malar/malar.sqlite
+      MALAR_PUBLIC_ORIGIN: https://${MALAR_DOMAIN:?Set MALAR_DOMAIN in deploy/.env}
+      MALAR_CADDY_HTTPS: "1"
+      MALAR_PLATFORM_USERNAME: ${MALAR_PLATFORM_USERNAME:-}
+      MALAR_PLATFORM_EMAIL: ${MALAR_PLATFORM_EMAIL:-}
+      MALAR_PLATFORM_PASSWORD: ${MALAR_PLATFORM_PASSWORD:-}
+      MALAR_CASHFREE_ACCOUNTS: ${MALAR_CASHFREE_ACCOUNTS:-}
+      MALAR_SEED: "0"
+      MALAR_LICENSE_PRIVATE_KEY_FILE: /var/lib/malar/license-authority/private.pem
+      MALAR_BACKUP_DIR: /var/lib/malar/backups
+      MALAR_BACKUP_KEY_FILE: /var/lib/malar/license-authority/backup.key
+      MALAR_BACKUP_RETENTION: "30"
+    volumes:
+      - malar_data:/var/lib/malar
+    expose:
+      - "4173"
+    init: true
+  proxy:
+    image: caddy:2.11.8-alpine
+    restart: unless-stopped
+    environment:
+      MALAR_DOMAIN: ${MALAR_DOMAIN:?Set MALAR_DOMAIN in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  malar_data:
+  caddy_data:
+  caddy_config:

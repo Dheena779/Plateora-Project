@@ -1,0 +1,17 @@
+import React,{useEffect,useState} from 'react';
+export function downloadRestaurantData(value){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=`Plateora-restaurant-${value.business.id}-${value.exportedAt.slice(0,10)}.json`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+export default function RestaurantProfile({data,api,onChanged,onNotice,mode='profile'}){
+  const [form,setForm]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[images,setImages]=useState(false);
+  useEffect(()=>{if(mode==='export')return;let live=true;setForm(null);api('/api/restaurant-profile').then(record=>{if(live){const outlet=record.outlets.find(row=>row.id===data.outlet.id);setForm({...record.profile,outletName:outlet?.name||'',outletAddress:outlet?.address||''});}}).catch(failure=>{if(live)setError(failure.message);});return()=>{live=false;};},[api,data.outlet.id,mode]);
+  async function save(event){event.preventDefault();setBusy(true);setError('');try{await api('/api/restaurant-profile',{method:'PATCH',body:{...form,outletId:data.outlet.id}});await onChanged();onNotice('Restaurant details saved.');}catch(failure){setError(failure.message);}finally{setBusy(false);}}
+  async function download(){setBusy(true);setError('');try{downloadRestaurantData(await api('/api/business-export?images='+(images?'1':'0')));}catch(failure){setError(failure.message);}finally{setBusy(false);}}
+  return <section className="admin-panel restaurant-profile">
+    <h3>{mode==='export'?'Download restaurant data':'Business & receipt details'}</h3>
+    <p className="inline-note">{mode==='export'?"Download your restaurant’s dishes, bills, stock, purchases, expenses, staff and attendance in JSON. Password hashes, sign-in sessions and licence keys are excluded.":'Configure the restaurant name and contact information used by your workspace and receipts.'}</p>
+    {mode!=='export'&&!form&&!error&&<p>Loading restaurant details…</p>}
+    {mode!=='export'&&form&&<form className="platform-password-form" onSubmit={save}><div className="platform-form-grid">{[['display_name','Restaurant display name'],['outletName','Selected outlet name (printed on bills)'],['contact_name','Owner / contact person'],['phone','Restaurant phone'],['email','Restaurant contact email'],['website','Restaurant website'],['outletAddress','Restaurant address']].map(([key,label])=><label className="field" key={key}>{label}<input aria-label={label} required={['display_name','outletName'].includes(key)} maxLength={['website','outletAddress'].includes(key)?500:200} type={key==='email'?'email':key==='website'?'url':'text'} value={form[key]||''} disabled={busy} onChange={event=>setForm({...form,[key]:event.target.value})}/></label>)}</div><div className="settings-form-actions"><button className="button primary" disabled={busy}>{busy?'Saving…':'Save restaurant details'}</button></div></form>}
+    {error&&<p role="alert" className="error-message">{error}</p>}
+    {mode==='export'&&<div className="restaurant-export"><label className="settings-checkbox"><input type="checkbox" checked={images} disabled={busy} onChange={event=>setImages(event.target.checked)}/>Include stored purchase-bill and payment QR images</label><div><button className="button primary" disabled={busy} onClick={download}>{busy?'Preparing download…':'Download restaurant data'}</button></div></div>}
+  </section>;
+}

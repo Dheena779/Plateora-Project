@@ -1,0 +1,9 @@
+{
+  "appId": "com.malar.mobile",
+  "appName": "Plateora",
+  "webDir": "www",
+  "server": {"androidScheme":"https"},
+  "android": {"allowMixedContent":false,"webContentsDebuggingEnabled":false},
+  "ios": {"contentInset":"automatic","preferredContentMode":"mobile"},
+  "plugins": {"CapacitorHttp":{"enabled":false}}
+}

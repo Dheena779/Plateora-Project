@@ -1,0 +1,54 @@
+{
+  "name": "plateora-pos",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Plateora restaurant management software",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node scripts/start-web.mjs",
+    "start:master": "node scripts/start-local-master.mjs",
+    "web:review": "node scripts/start-web-review.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "desktop:prepare": "node scripts/desktop-prepare.mjs && node scripts/desktop-electron.mjs && node scripts/desktop-ocr.mjs",
+    "desktop": "npm run build && npm run desktop:prepare && electron .",
+    "desktop:pack": "npm run build && node scripts/validate-desktop.mjs && npm run desktop:prepare && electron-builder --config electron-builder.config.cjs --win --x64 --dir && node scripts/desktop-ocr-verify.mjs",
+    "desktop:dist": "npm run desktop:pack && powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-setup.ps1",
+    "desktop:nsis": "npm run build && node scripts/validate-desktop.mjs && npm run desktop:prepare && electron-builder --config electron-builder.config.cjs --win nsis --x64",
+    "mobile:build": "npm run build --prefix mobile",
+    "mobile:android": "npm run android:build --prefix mobile",
+    "mobile:test": "npm test --prefix mobile",
+    "dev:server": "node scripts/start-development.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource/poppins": "5.3.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "exceljs": "4.4.0",
+    "lucide-react": "1.83.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "prettier": "3.10.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.0"
+  },
+  "main": "electron/main.mjs",
+  "author": "Plateora",
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.10": "11.0.10",
+    "tar@<8.1.0": "8.1.0"
+  }
+}

@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {normalizeWorkspaceUrl as normalize} from '../web/workspace-policy.mjs';
+test('normalizes HTTPS origins and explicitly permitted LAN origins',()=>{assert.equal(normalize(' https://Plateora.example:443/ '),'https://plateora.example');for(const host of ['10.0.0.2','192.168.1.9','172.16.0.1','172.31.255.254','127.0.0.1'])assert.equal(normalize(`http://${host}:4173`,{allowLanHttp:true}),`http://${host}:4173`);});
+test('blocks external cleartext, active schemes, credentials, extra path and malformed addresses',()=>{for(const value of ['http://example.test','http://8.8.8.8','http://172.32.0.1','http://192.168.999.1','file:///test','data:text/html,hi','javascript:alert(1)','https://name:secret@example.test','https://example.test/api','https://example.test?token=secret','https://example.test#x','https://0.0.0.0','https://169.254.169.254','https://example.test:0'])assert.throws(()=>normalize(value,{allowLanHttp:true}),undefined,value);assert.throws(()=>normalize('http://192.168.1.9:4173'));});

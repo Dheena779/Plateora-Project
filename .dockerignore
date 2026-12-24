@@ -1,0 +1,17 @@
+node_modules
+dist
+data
+release
+release-v*
+desktop-runtime
+.build-cache
+.test-results
+.git
+.env
+deploy/.env
+deploy/*.json
+*.log
+*.pem
+*.key
+*.malarbackup
+**/*.plateorabackup

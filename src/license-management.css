@@ -1,0 +1,18 @@
+.license-editor { display:grid; gap:16px; }
+.license-management .licence-management-search { margin:16px 0; }
+.license-feature-module,.license-plan-summary {
+  min-inline-size:0;
+  margin-block:8px;
+  padding:12px;
+  border:1px solid var(--theme-line);
+  border-radius:10px;
+  background:var(--theme-surface);
+}
+.license-feature-module summary,.license-plan-summary summary { cursor:pointer; font-weight:600; }
+.license-feature-module summary span { margin-inline-start:8px; color:var(--theme-muted); }
+.license-feature-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-block:12px; }
+.license-feature-option { display:flex; align-items:flex-start; gap:10px; padding-block:8px; }
+.license-feature-option input { flex:none; }
+.license-feature-option small { display:block; color:var(--theme-muted); margin-block-start:4px; }
+.license-feature-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:12px; margin-block-start:12px; }
+.license-feature-summary ul { padding-inline-start:20px; margin-block:4px 0; }

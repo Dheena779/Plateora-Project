@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {fixture, ok, denied} from "./service-fixture.mjs";
+
+test("kitchen can return an in-progress ticket to New and complete pickup in one ready action", async t => {
+  const f = await fixture(t);
+  const item = ok(await f.write("/api/menu", {name: "Kitchen gravy", category: "Mains", pricePaise: 14000, preparationMode: "kitchen"})).item;
+  const {order} = ok(await f.write("/api/orders", {orderType: "takeaway", items: [{menuItemId: item.id, quantity: 1}]}));
+  const ticketId = order.kitchenTickets[0].id;
+  const advance = body => f.write(`/api/kitchen/${ticketId}`, body);
+  const start = ok(await advance({status: "preparing"}));
+  assert.equal(start.ticket.kitchenStatus, "preparing");
+  assert.ok(start.ticket.startedAt);
+  denied(await advance({status: "pending"}), 409);
+  const back = ok(await advance({status: "pending", returnToNew: true}));
+  assert.equal(back.ticket.kitchenStatus, "pending");
+  assert.equal(back.ticket.startedAt, null);
+  assert.equal(back.order.kitchenStatus, "pending");
+  ok(await advance({status: "preparing"}));
+  const done = ok(await advance({status: "ready", complete: true, commandId: "finish-kitchen-once"}));
+  assert.equal(done.ticket.kitchenStatus, "ready");
+  assert.ok(done.ticket.readyAt);
+  assert.equal(done.ticket.servedAt, done.ticket.readyAt);
+  assert.equal(done.order.kitchenStatus, "ready");
+  assert.equal(done.order.collectionStatus, "awaiting_payment");
+  const replay = ok(await advance({status: "ready", complete: true, commandId: "finish-kitchen-once"}));
+  assert.equal(replay.ticket.servedAt, done.ticket.servedAt);
+  denied(await advance({status: "pending", returnToNew: true}), 409);
+  const paid = ok(await f.write(`/api/orders/${order.id}/pay`, {method: "cash"})).order;
+  assert.equal(paid.collectionStatus, "ready_for_collection");
+});
+
+test("pending line edits update the bill and kitchen ticket and keep an edit history", async t => {
+  const f = await fixture(t);
+  const first = ok(await f.write("/api/menu", {name: "Gravy", category: "Mains", pricePaise: 14000, preparationMode: "kitchen"})).item;
+  const second = ok(await f.write("/api/menu", {name: "Rice", category: "Mains", pricePaise: 10000, preparationMode: "kitchen"})).item;
+  const {order} = ok(await f.write("/api/orders", {orderType: "takeaway", items: [first, second].map(item => ({menuItemId: item.id, quantity: 1}))}));
+  const [firstLine, secondLine] = order.items;
+  const change = (revision, itemId, quantity) => f.write(`/api/orders/${order.id}/line-quantity`, {revision, itemId, quantity});
+  const larger = ok(await change(order.revision, firstLine.id, 3)).order;
+  assert.equal(larger.subtotalPaise, 52000);
+  assert.equal(larger.kitchenTickets[0].items.find(item => item.id === firstLine.id).quantity, 3);
+  denied(await change(order.revision, secondLine.id, 0), 409);
+  const smaller = ok(await change(larger.revision, secondLine.id, 0)).order;
+  assert.equal(smaller.subtotalPaise, 42000);
+  assert.deepEqual(smaller.kitchenTickets[0].items.map(item => item.id), [firstLine.id]);
+  assert.equal(smaller.historyEvents.filter(event => event.kind === "unpaid-item-change").length, 2);
+  denied(await change(smaller.revision, firstLine.id, 0), 409);
+  const started = ok(await f.write(`/api/kitchen/${smaller.kitchenTickets[0].id}`, {status: "preparing"})).order;
+  denied(await change(started.revision, firstLine.id, 2), 409);
+});

@@ -1,0 +1,101 @@
+.wx-page.dash-report { padding-inline: 0; padding-top: 0; }
+.dash-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+  padding: clamp(21px, 3vw, 36px);
+  border-radius: 22px;
+  background: linear-gradient(112deg, var(--theme-login, #273a2d), color-mix(in srgb, var(--theme-login, #273a2d) 40%, var(--theme-primary, #507c62)));
+  color: #fff;
+  box-shadow: var(--plateora-lift);
+}
+.dash-heading h1 { margin: 5px 0 7px; font-size: clamp(26px, 3vw, 37px); font-weight: 760; line-height: 1.12; color: #fff; }
+.dash-location, .dash-description { margin: 0; font-size: 14px; line-height: 1.45; color: #fff; overflow-wrap: anywhere; }
+.dash-location { font-weight: 700; color: #ffffffd9; }
+.dash-description { color: #ffffffec; }
+:root .dash-report .dash-heading .dash-heading-actions > .button {
+  min-height: 42px;
+  border-color: #ffffff46;
+  background: #ffffff18;
+  color: #fff;
+}
+:root .dash-report .dash-heading .dash-heading-actions > .wx-assist-launch { background: #fff; color: #172b4b; border-color: #fff; }
+:root .dash-report .dash-heading .dash-heading-actions > .button > svg { color: inherit; }
+:root .dash-report .dash-heading .dash-heading-actions > .button:is(:hover, :focus-visible, :active):not(:disabled) { background: #ffffff25; color: #fff; }
+:root .dash-report .dash-heading .dash-heading-actions > .wx-assist-launch:is(:hover, :focus-visible, :active):not(:disabled) { background: #edf4ff; color: #172b4b; }
+:root .dash-report .dash-heading .dash-heading-actions > .button:focus-visible { outline-color: #fff; }
+.dash-toolbar.wx-toolbar { padding: 9px 14px; }
+.dash-toolbar-period { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; margin-inline-start: auto; min-width: 0; }
+.dash-toolbar .wx-timezone { font-size: 12px; }
+.dash-summary-grid { display: grid; gap: var(--plateora-gap, 18px); min-width: 0; }
+.dash-overview-metrics { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: var(--plateora-gap, 18px); }
+.dash-overview-metrics:not(:has(.dash-kpis)) { grid-template-columns: minmax(0, 1fr); }
+.dash-kpis { display: contents; }
+.dash-sales-tile, .dash-kpi, .dash-live, .dash-shortcuts {
+  padding: clamp(16px, 1.7vw, 22px);
+  min-width: 0;
+  background: var(--wx-bg);
+  color: var(--wx-text);
+  border: 1px solid var(--wx-line);
+  border-radius: 16px;
+  box-shadow: var(--plateora-surface-shadow);
+}
+.dash-sales-tile { display: grid; align-content: start; gap: 8px; border-color: var(--theme-accent-line, var(--wx-line)); }
+.dash-sales-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dash-sales-heading svg, .dash-icon { width: 37px; height: 37px; padding: 8px; border-radius: 11px; flex: none; background: var(--theme-accent-soft); color: var(--wx-accent); }
+.dash-icon { display: grid; place-items: center; }
+.dash-sales-heading h2, .dash-kpi dt { font: 680 13px/1.35 "Poppins", sans-serif; color: var(--wx-muted); margin: 0; }
+.dash-kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; gap: 8px; }
+.dash-kpi dd, .dash-sales-amount { font: 780 clamp(24px, 2.6vw, 35px)/1.18 var(--font-heading); letter-spacing: -.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dash-kpi dd, .dash-kpi small { grid-column: 1 / -1; margin: 0; }
+.dash-kpi small, .dash-live-copy small, .dash-live header p { color: var(--wx-muted); font-size: 13px; line-height: 1.4; }
+.dash-sales-breakdown { display: flex; column-gap: 16px; row-gap: 5px; flex-wrap: wrap; margin: 0; }
+.dash-sales-breakdown div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+.dash-sales-breakdown dt { font-size: 12px; color: var(--wx-muted); }
+.dash-sales-breakdown dd { margin: 0; font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
+.dash-service-grid:empty { display: none; }
+.dash-service-grid { display: grid; grid-template-columns: minmax(250px, 2fr) minmax(0, 3fr); gap: var(--plateora-gap, 18px); align-items: start; }
+.dash-service-grid > :only-child { grid-column: 1 / -1; }
+.dash-live h2, .dash-shortcuts h2 { margin: 0; font-size: 17px; line-height: 1.3; }
+.dash-live header p { margin: 4px 0 11px; overflow-wrap: anywhere; }
+.dash-live-list { display: grid; gap: 7px; }
+.dash-live-list button, .dash-shortcuts button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 9px;
+  color: var(--wx-text);
+  background: var(--wx-soft);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-align: left;
+  transition: background-color 140ms, border-color 140ms;
+}
+.dash-live-list button:hover, .dash-shortcuts button:hover { background: var(--theme-accent-soft); border-color: var(--theme-accent-line); }
+.dash-live-copy { display: grid; gap: 3px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dash-live-copy strong, .dash-shortcuts button { font-size: 14px; font-weight: 660; }
+.dash-live-list b { font-size: 19px; font-variant-numeric: tabular-nums; }
+.dash-arrow, .dash-shortcuts button > svg { color: var(--wx-accent); flex: none; }
+.dash-shortcuts h2 { margin-bottom: 12px; }
+.dash-shortcuts > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.dash-shortcuts button > span { flex: 1; overflow-wrap: anywhere; }
+.dash-report .wx-panel > header h2 { font-size: clamp(16px, 1.7vw, 21px); }
+.dash-report .wx-panel > header p { font-size: 13px; line-height: 1.45; }
+@media (max-width: 1020px) { .dash-overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 710px) { .dash-service-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .dash-heading { padding: 20px; gap: 15px; border-radius: 16px; }
+  .dash-heading-actions { gap: 6px; }
+  .dash-heading-actions > .button { padding-inline: 9px; }
+  .dash-toolbar .wx-timezone { display: none; }
+  .dash-sales-breakdown { display: grid; }
+  .dash-overview-metrics, .dash-service-grid { gap: 10px; }
+  .dash-kpi, .dash-sales-tile { padding: 13px; }
+  .dash-kpi { grid-template-columns: minmax(0, 1fr); }
+  .dash-kpi > .dash-icon, .dash-shortcuts button .dash-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dash-live-list button, .dash-shortcuts button { transition: none; } }
+

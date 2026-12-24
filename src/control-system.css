@@ -1,0 +1,250 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@theme {
+  --text-workspace-title: clamp(1.75rem, 1.25rem + 1.1vw, 2.4rem);
+  --text-workspace-subtitle: clamp(1.05rem, .96rem + .35vw, 1.32rem);
+  --text-workspace-copy: clamp(1rem, .95rem + .21vw, 1.12rem);
+  --text-workspace-detail: .93rem;
+}
+
+@media screen {
+  :root {
+    --control-height: 46px;
+    --control-radius: 11px;
+    --control-padding: 14px;
+    --control-label-size: 14px;
+    --control-text-size: 15px;
+    --control-grid-gap: 18px;
+    --control-focus: var(--theme-accent, var(--primary, #245cdb));
+    --plateora-gap: clamp(14px, 1.6vw, 24px);
+    --plateora-surface-shadow: 0 1px 2px color-mix(in srgb, var(--theme-shadow, #152833) 12%, transparent), 0 5px 16px color-mix(in srgb, var(--theme-shadow, #152833) 4%, transparent);
+    --plateora-lift: 0 7px 18px color-mix(in srgb, var(--theme-shadow, #152833) 18%, transparent);
+  }
+
+  :root :is(.field, .wx-form > label, .wx-form-inline > label, .op-form-grid > label, .pbi-line label, .business-form label, .upp-form-grid > label) {
+    min-width: 0;
+    gap: 8px;
+    font-size: var(--control-label-size);
+    line-height: 1.4;
+    font-weight: 640;
+    color: var(--theme-secondary, var(--ink));
+  }
+
+  :root :is(.field, .wx-form, .op-form-grid, .pbi-line, .bill-history-form, .business-form, .upp-form-grid, .admin-field)
+    :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="file"]), select, textarea) {
+    min-height: var(--control-height);
+    min-width: 0;
+    max-width: 100%;
+    padding: 9px var(--control-padding);
+    border-radius: var(--control-radius);
+    font-size: var(--control-text-size);
+    line-height: 1.4;
+    color: var(--theme-text, var(--ink));
+    background: var(--theme-surface, var(--surface));
+    border: 1px solid var(--theme-line-strong, var(--line));
+    transition: border-color .14s ease, box-shadow .14s ease;
+  }
+
+  :root :is(.field, .wx-form, .op-form-grid, .pbi-line, .business-form, .upp-form-grid, .bill-history-form)
+    :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="file"]), select, textarea):focus {
+    border-color: var(--control-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--control-focus) 16%, transparent);
+  }
+
+  :root :is(.field, .wx-form, .op-form-grid, .bill-history-form, .business-form) textarea {
+    min-height: 88px;
+  }
+
+  :root :is(.op-form-grid, .platform-form-grid, .wx-form-inline, .admin-form-row, .business-form-grid) {
+    gap: var(--control-grid-gap);
+  }
+
+  :root :is(.modal-footer, .op-page-actions, .business-page-actions, .settings-form-actions, .wx-actions) > .button,
+  :root :is(.platform-password-form, .login-form-card, .wx-form) > .button {
+    min-height: var(--control-height);
+    border-radius: var(--control-radius);
+    font-size: var(--control-label-size);
+    transition: background-color 120ms ease, border-color 120ms ease, transform 100ms ease;
+  }
+
+  :root :is(.view-heading, .op-page-heading, .business-heading, .admin-page-heading, .wx-page-heading, .settings-heading, .pos-heading, .dash-heading, .master-page-heading, .staff-dashboard) h1 {
+    @apply text-workspace-title font-extrabold leading-tight tracking-tight;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  :root :is(.view-heading, .op-page-heading, .business-heading, .admin-page-heading, .wx-page-heading, .settings-heading, .pos-heading, .dash-heading, .master-page-heading) > :is(div, section) > p {
+    @apply text-workspace-copy leading-relaxed;
+  }
+
+  :root :is(.wx-panel, .op-section, .business-panel, .settings-content) > header :is(h2, h3) {
+    @apply text-workspace-subtitle font-bold;
+    overflow-wrap: anywhere;
+  }
+
+  :root :is(.op-table, .wx-panel table, .business-table, .orders-table) :is(th, td).numeric,
+  :root :is(.order-totals, .detail-totals, .dash-metric, .wx-metric) strong {
+    @apply tabular-nums;
+  }
+
+  .app-shell { --workspace-header: 62px; }
+  .app-shell .topbar { height: var(--workspace-header); min-height: var(--workspace-header); }
+  .app-shell .topbar-left { min-width: 0; gap: 10px; }
+  .topbar-page-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; font-weight: 740; color: var(--theme-text, var(--ink)); }
+  .app-shell .sidebar-brand { min-height: 72px; padding-block: 13px; border-bottom: 1px solid var(--theme-sidebar-line, var(--line)); }
+  .app-shell .main-nav { padding-top: 12px; gap: 3px; scrollbar-width: thin; }
+  .app-shell .nav-item { min-height: 40px; height: auto; padding-block: 9px; font-size: 14px; font-weight: 550; border-radius: 10px; }
+  .app-shell .nav-item.active { font-weight: 700; }
+  .app-shell .nav-item.active::before { display: none; }
+  .app-shell .nav-group-label { margin-top: 10px; padding-block: 5px; text-transform: uppercase; letter-spacing: .065em; font-size: 10px; font-weight: 750; }
+  .app-shell .sidebar-bottom { border-top: 1px solid var(--theme-sidebar-line, var(--line)); }
+  .app-shell .sidebar-signout { min-height: 40px; }
+  .app-shell .main-content:not(.pos-content) { padding-top: clamp(19px, 2.2vw, 32px); }
+
+  :root :is(.wx-panel, .op-section.panel, .business-panel, .settings-section .admin-panel, .orders-panel, .finance-daily-panel, .finance-balance) { border-radius: 16px; box-shadow: var(--plateora-surface-shadow); }
+  :root :is(.wx-panel, .op-section, .business-panel) > header :is(h2, h3) { line-height: 1.28; }
+  :root :is(.op-table, .wx-panel table, .business-table, .orders-table) th { color: var(--theme-secondary, var(--ink)); font-size: 12px; font-weight: 710; }
+  :root :is(.op-table, .wx-panel table, .business-table, .orders-table) tbody td { font-size: 14px; }
+
+  :root :is(.button, .admin-primary) { border-radius: 10px; font-weight: 660; }
+  :root :is(.op-page-header, .wx-toolbar, .business-page, .settings-content) .button:not(.small) { font-size: 14px; }
+  :root :is(.button, .admin-primary, .nav-item, .styled-select-trigger, .order-mode > button) {
+    @apply transition-colors duration-150 ease-out;
+  }
+
+  @media (hover: hover) {
+    :root :is(.button.secondary, .button.ghost, .styled-select-trigger):where(:not(.theme-control *)):hover:not(:disabled) {
+      background-color: var(--theme-surface-soft, #f5f7ef);
+      border-color: var(--theme-line-strong, var(--line));
+    }
+
+    :root .app-shell .nav-item:not(.active):hover:not(:disabled) {
+      background-color: var(--theme-nav-active, #3b4135);
+      color: var(--theme-nav-text, #f2f4e9);
+    }
+  }
+
+  :root :is(.button, .admin-primary, .order-mode > button):active:not(:disabled) {
+    translate: 0 1px;
+  }
+
+  .settings-layout .settings-navigation button { font-size: 14px; font-weight: 600; min-height: 46px; }
+  .settings-layout .settings-navigation button[aria-current="page"] { font-weight: 740; }
+
+  :root .modal-backdrop { background: color-mix(in srgb, var(--theme-overlay, #15283d) 48%, transparent); backdrop-filter: blur(4px); }
+  :root .modal { border-radius: 20px; box-shadow: 0 20px 60px #010a2939; }
+  :root .modal:not(.modal-wide).record-editor { max-width: 500px; }
+  :root .modal .modal-header { align-items: flex-start; gap: 14px; padding: 21px 24px; }
+  :root .modal .modal-header > div { min-width: 0; }
+  :root .modal .modal-header > .icon-button { flex: none; }
+  :root .modal .modal-header h2 { font-size: 20px; line-height: 1.25; color: var(--theme-text, var(--ink)); }
+  :root .modal .modal-header p { margin: 5px 0 0; font-size: 13px; line-height: 1.45; color: var(--theme-muted, var(--muted)); }
+  :root .modal .modal-footer { gap: 10px; padding-block: 16px; }
+  :root .record-editor .modal-body { padding-block: 22px; }
+  :root .record-editor .modal-footer .button { min-height: 44px; }
+
+  @media (min-width: 1101px) {
+    .app-shell:not(.sidebar-compact):not(.sidebar-collapsed) { grid-template-columns: 244px minmax(0, 1fr); }
+    .app-shell:not(.sidebar-compact) .sidebar { width: 244px; }
+  }
+  @media (max-width: 760px) {
+    .app-shell .topbar-page-title { font-size: 13px; }
+    .app-shell .main-content:not(.pos-content) { padding-inline: 15px; }
+    :root .modal .modal-header, :root .modal .modal-body, :root .modal .modal-footer { padding-inline: 17px; }
+  }
+  @media (max-width: 380px) { .app-shell .topbar-page-title { display: none; } }
+
+  :root :is(.modal, .settings-content, .op-page, .wx-page, .business-page, .master-layout, .login-form-card)
+    :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--control-focus);
+    outline-offset: 2px;
+  }
+
+  :root :is(.field, .wx-form, .op-form-grid, .pbi-line, .business-form, .upp-form-grid, .bill-history-form)
+    :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="file"]), select, textarea):focus-visible { outline: none; }
+
+  :root .search-control {
+    min-width: 0;
+    cursor: text;
+    transition: border-color .14s ease;
+  }
+
+  :root .search-control > input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    @apply text-workspace-detail;
+    line-height: 1.4;
+  }
+
+  :root .search-control > :is(svg, kbd, button) {
+    flex: none;
+  }
+
+  :root .search-control:focus-within {
+    border-color: var(--control-focus);
+    outline: 2px solid var(--control-focus);
+    outline-offset: -2px;
+  }
+
+  :root .search-control:focus-within > input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  @media (forced-colors: active) {
+    :root .search-control:focus-within {
+      border-color: Highlight;
+      outline-color: Highlight;
+    }
+  }
+
+  .compact-search.search-control {
+    width: 100%;
+  }
+
+  .op-search.search-control {
+    width: min(100%, 207px);
+  }
+
+  .menu-search:has(> button) > kbd {
+    display: none;
+  }
+
+  .wx-refresh-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--theme-line, var(--line));
+    border-radius: var(--control-radius);
+    background: var(--theme-surface-soft, #f6f7f4);
+    color: var(--theme-text, var(--ink));
+    font-size: var(--control-label-size);
+  }
+
+  @media (max-width: 620px) {
+    :root { --control-grid-gap: 12px; }
+    :root :is(.field, .wx-form, .op-form-grid, .pbi-line, .bill-history-form, .business-form, .upp-form-grid, .admin-field)
+      :is(input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="file"]), select, textarea) {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root :is(.search-control, .button, .admin-primary, .nav-item, .styled-select-trigger, .order-mode > button) { transition: none; }
+    :root :is(.button, .admin-primary, .order-mode > button):active:not(:disabled) { translate: none; }
+    :root :is(.modal-footer, .op-page-actions, .business-page-actions, .settings-form-actions, .wx-actions) > .button,
+    :root :is(.platform-password-form, .login-form-card, .wx-form) > .button {
+      transition: none;
+    }
+  }
+}

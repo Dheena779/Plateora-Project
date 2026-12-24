@@ -1,0 +1,10 @@
+import {generateKeyPairSync,randomBytes} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+const directory=resolve(process.argv[2]||'data/license-authority');
+const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+await mkdir(directory,{recursive:true});
+await writeFile(join(directory,'private.pem'),privateKey.export({type:'pkcs8',format:'pem'}),{flag:'wx',mode:0o600});
+await writeFile(join(directory,'public.pem'),publicKey.export({type:'spki',format:'pem'}),{flag:'wx',mode:0o644});
+await writeFile(join(directory,'backup.key'),randomBytes(32).toString('base64'),{flag:'wx',mode:0o600});
+console.log('Licence signing keys created. Keep private.pem on the central server only. Distribute public.pem to restaurant hubs.');

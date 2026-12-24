@@ -1,0 +1,150 @@
+:root {
+  --workspace-card-shadow: 0 2px 10px color-mix(in srgb, var(--theme-shadow, #1e1b4b) 6%, transparent);
+  --plateora-lift: var(--workspace-card-shadow);
+  --plateora-surface-shadow: var(--workspace-card-shadow);
+}
+
+@media screen {
+  :root[data-theme="plateora"] :is(.app-shell, .master-layout, .main-content) {
+    background: var(--theme-canvas);
+  }
+
+  :root :is(.panel, .wx-panel, .dash-kpi, .dash-sales-tile, .dash-live, .dash-shortcuts, .admin-panel) {
+    border-radius: 14px;
+    box-shadow: var(--workspace-card-shadow);
+  }
+
+  :root[data-theme="plateora"] :is(.main-content, .master-main) :is(h1, h2, h3) {
+    color: var(--plateora-navy);
+  }
+
+  :root :is(.button, .admin-primary, .business-primary, .styled-select-trigger) {
+    border-radius: 8px;
+  }
+
+  :root[data-theme="plateora"] :is(.field input, .field select, .field textarea, .search-control) {
+    border-color: var(--theme-line-strong);
+  }
+
+  :root :is(.field input, .field select, .field textarea, .search-control) {
+    border-radius: 8px;
+  }
+
+  :root .app-shell .nav-item.active,
+  :root .master-layout .master-sidebar nav button.active {
+    font-weight: 650;
+  }
+
+  :root[data-theme="plateora"] :is(.app-shell, .master-layout, .login-page, .account-setup-screen, .modal-backdrop)
+    :is(.button.primary, .admin-primary, .business-primary) {
+    color: var(--plateora-navy);
+  }
+
+  :root[data-theme="plateora"] :is(.app-shell, .master-layout, .login-page, .account-setup-screen, .modal-backdrop)
+    :is(.button.primary, .admin-primary, .business-primary) :is(svg, span, strong) {
+    color: inherit;
+  }
+
+  :root[data-theme="plateora"] :is(.app-shell, .master-layout) :is(.nav-item.active, .master-sidebar nav button.active) {
+    background: var(--plateora-orange);
+    color: var(--plateora-navy);
+    border-color: transparent;
+  }
+
+  :root[data-theme="plateora"] :is(.app-shell, .master-layout) :is(.nav-item.active, .master-sidebar nav button.active) svg {
+    color: inherit;
+  }
+
+  :root[data-theme="plateora"] .nav-item.active::before {
+    display: none;
+  }
+
+  :root[data-theme="plateora"] :is(.sidebar, .master-sidebar) :focus-visible {
+    outline-color: var(--plateora-peach);
+  }
+
+  :root :is(.topbar, .master-topbar) {
+    min-height: 70px;
+  }
+
+  :root .dash-report .dash-heading {
+    padding: clamp(18px, 2.4vw, 30px);
+    border: 1px solid transparent;
+    border-radius: 14px;
+  }
+
+  :root[data-theme="plateora"] .dash-report .dash-heading {
+    background: linear-gradient(115deg, #fff 38%, var(--theme-accent-soft));
+    border-color: var(--theme-line);
+    color: var(--plateora-navy);
+  }
+
+  :root[data-theme="plateora"] .dash-heading .dash-location { color: var(--theme-accent); }
+  :root[data-theme="plateora"] .dash-heading .dash-description { color: var(--theme-muted); }
+
+  :root[data-theme="plateora"] .dash-report .dash-heading .dash-heading-actions > .button {
+    background: #fff;
+    border-color: var(--theme-line-strong);
+    color: var(--plateora-navy);
+  }
+
+  :root[data-theme="plateora"] .dash-report .dash-heading .dash-heading-actions > .button:is(:hover, :focus-visible, :active):not(:disabled) {
+    background: var(--theme-accent-soft);
+    border-color: var(--theme-accent-line);
+    color: var(--plateora-navy);
+  }
+
+  :root[data-theme="plateora"] .dash-report .dash-heading .dash-heading-actions > .wx-assist-launch {
+    background: var(--theme-primary);
+    border-color: var(--theme-primary);
+  }
+
+  :root[data-theme="plateora"] .dash-report .dash-heading .dash-heading-actions > .button:focus-visible {
+    outline-color: var(--theme-accent);
+  }
+
+  :root[data-theme="plateora"] .dash-kpi[data-metric="expenses"] .dash-icon {
+    background: var(--theme-error-soft);
+    color: var(--theme-error);
+  }
+
+  :root[data-theme="plateora"] .dash-kpi[data-metric="purchases"] .dash-icon {
+    background: var(--theme-success-soft);
+    color: var(--theme-success);
+  }
+
+  :root[data-theme="plateora"] .dash-kpi[data-metric="tax"] .dash-icon {
+    background: var(--theme-art-four);
+    color: #6234a7;
+  }
+
+  :root[data-theme="plateora"] .order-panel .grand-total strong:last-child {
+    color: var(--theme-accent);
+  }
+
+  :root[data-theme="plateora"] .login-story .login-kicker,
+  :root[data-theme="plateora"] .login-story > footer {
+    color: var(--plateora-peach);
+  }
+}
+
+@media screen and (min-width: 1101px) {
+  :root .app-shell:not(.sidebar-compact) {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  :root .app-shell:not(.sidebar-compact) .sidebar,
+  :root .master-layout:not(.sidebar-compact) .master-sidebar {
+    width: 250px;
+  }
+}
+
+@media screen and (min-width: 761px) {
+  :root .app-shell.sidebar-compact { grid-template-columns: 76px minmax(0, 1fr); }
+  :root .app-shell.sidebar-compact .sidebar,
+  :root .master-layout.sidebar-compact .master-sidebar { width: 76px; }
+}
+
+@media screen and (max-width: 760px) {
+  :root :is(.topbar, .master-topbar) { min-height: 64px; }
+}

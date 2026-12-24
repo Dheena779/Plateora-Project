@@ -1,0 +1,11 @@
+.client-billing { display:grid; gap:18px; }
+.client-billing-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+.client-billing-heading h2 { margin:0 0 6px; }
+.client-billing-heading p { margin:0; color:var(--theme-muted); }
+.client-billing-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.client-billing-grid label { display:grid; gap:6px; min-width:0; }
+.client-billing-grid :is(input,select) { width:100%; min-width:0; padding:10px; border:1px solid var(--theme-line); border-radius:8px; background:var(--theme-surface); color:var(--theme-text); font:inherit; }
+.client-billing-wide { grid-column:1/-1; }
+.client-billing-total { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:16px; padding:16px 0; }
+.client-document > div { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px solid var(--theme-line); }
+@media(max-width:600px){.client-billing-grid{grid-template-columns:1fr}.client-billing-wide{grid-column:auto}}

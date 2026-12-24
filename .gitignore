@@ -1,0 +1,64 @@
+# Plateora runtime data
+/data/
+
+# SQLite database and runtime files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Generated test results
+.test-results/
+test-results/
+playwright-report/
+coverage/
+
+# Application backups
+*.plateorabackup
+*.malarbackup
+backups/
+dumps/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!*.env.example
+*.env
+*.env.*
+!*.env.example
+
+# Private keys and signing credentials
+*.pem
+*.ppk
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+.npmrc
+
+# Android local configuration
+local.properties
+keystore.properties
+
+# AWS credentials
+.aws/
+.ssh/
+
+# Build cache and releases
+.build-cache/
+release/
+release-v*/
+
+# Runtime logs
+*.log
+logs/
+
+# Dependencies and build output
+node_modules/
+dist/

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,extname,sep,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const mobileRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+import {randomUUID} from 'node:crypto';
+import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
+import {service,call,ok,login} from '../../tests/account-setup-fixture.mjs';
+const cleanup=[],s=await service({after:fn=>cleanup.push(fn)},{seed:true,assetsDir:resolve(mobileRoot,'../dist')}),owner=await login(s.base,'owner@plateora.local','Plateora123!'),outlet=owner.outlets[0].id;
+ok(await call(s.base,'/api/staff',{outletId:outlet,commandId:randomUUID(),username:'pilot.chef',name:'Pilot Chef',email:'',password:'PilotChef123!',role:'chef',outletIds:[outlet],employeeSetup:{mode:'new',department:'Kitchen',jobTitle:'Chef'}},owner));
+const root=resolve(mobileRoot,'www'),output=resolve(mobileRoot,'../.test-results/v26-mobile-browser');await mkdir(output,{recursive:true});
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://127.0.0.1').pathname);if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403);res.end();return;}const file=path===root?resolve(root,'index.html'):path;const types={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json'};const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}`;
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),page=await browser.newPage({viewport:{width:390,height:844}}),errors=[],checks=[];page.on('pageerror',e=>errors.push(e.message));
+try{
+ await page.goto(base);for(const viewport of [{width:320,height:720},{width:390,height:844},{width:600,height:960},{width:1024,height:768},{width:844,height:390}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await expect(page.getByRole('button',{name:'Open Plateora'})).toBeVisible();}checks.push('Connection shell fits phone, tablet and landscape widths');
+ await page.setViewportSize({width:390,height:844});await page.getByLabel('Workspace address').fill('http://8.8.8.8');await page.getByRole('button',{name:'Open Plateora'}).click();await expect(page.getByRole('alert')).toContainText('HTTPS');assert.equal(page.url(),base+'/');
+ await page.getByLabel('Workspace address').fill('https://owner:secret@example.com');await page.getByRole('button',{name:'Open Plateora'}).click();await expect(page.getByRole('alert')).toContainText('password');checks.push('Unsafe and credential-bearing workspace URLs are rejected');
+ await page.getByLabel('Workspace address').fill(s.base);await page.screenshot({path:resolve(output,'connection.png')});await page.getByRole('button',{name:'Open Plateora'}).click();await page.getByLabel('Username',{exact:true}).fill('pilot.chef');await page.getByLabel('Password',{exact:true}).fill('PilotChef123!');await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ const open=page.getByRole('button',{name:'Open navigation',exact:true});if(await open.isVisible())await open.click();const nav=page.getByRole('navigation',{name:'Main navigation'});await expect(nav.getByRole('button',{name:'Staff Users',exact:true})).toHaveCount(0);await nav.getByRole('button',{name:'Kitchen display',exact:true}).click();await expect(page.getByRole('heading',{name:'Kitchen display',exact:true})).toBeVisible();checks.push('Phone signs in with chef username and opens permitted kitchen workspace');
+ for(const theme of ['white','current','blue-white','dark']){await page.getByLabel('Application theme',{exact:true}).selectOption(theme);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}await page.getByLabel('Application theme',{exact:true}).selectOption('white');await page.screenshot({path:resolve(output,'kitchen.png')});checks.push('Shared kitchen fits phone width across all four themes');assert.deepEqual(errors,[]);await writeFile(resolve(output,'verification.json'),JSON.stringify({ok:true,checks,errors,nativeDeviceTested:false},null,2));console.log(JSON.stringify({ok:true,checks}));
+}finally{await browser.close();await new Promise(r=>server.close(r));for(const fn of cleanup)await fn();}

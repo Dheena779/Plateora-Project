@@ -1,0 +1,6 @@
+{
+  "serverUrl": "https://breach-mental-lightning-keyword.trycloudflare.com",
+  "authorityPublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAHUHjT8nRu4Q0sM5PqEbvA8EfQ5sYklpJiipeIrxGbpc=\n-----END PUBLIC KEY-----\n",
+  "channel": "test",
+  "clientVersion": "0.8.0"
+}
